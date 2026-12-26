@@ -25,7 +25,11 @@ impl From<SortArg> for SortBy {
 }
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-top", version, about = "Real-time terminal process and resource monitor")]
+#[command(
+    name = "cli-top",
+    version,
+    about = "Real-time terminal process and resource monitor"
+)]
 struct Cli {
     /// Refresh interval in milliseconds
     #[arg(short = 'd', long = "delay-ms", default_value_t = 1000)]

@@ -36,14 +36,62 @@ pub fn render_simulated_top(sort_key: &str, limit: usize, tick: u32) -> String {
     };
 
     let mut procs = vec![
-        ProcessSnapshot { pid: 1, name: "init".into(), cpu_percent: wave(1, 0.2, 0.6), memory_bytes: 14 * 1024 * 1024, status: "Sleep".into() },
-        ProcessSnapshot { pid: 142, name: "systemd-journal".into(), cpu_percent: wave(2, 0.8, 1.5), memory_bytes: 48 * 1024 * 1024, status: "Sleep".into() },
-        ProcessSnapshot { pid: 408, name: "nginx: worker".into(), cpu_percent: wave(3, 8.5, 12.0), memory_bytes: 128 * 1024 * 1024, status: "Run".into() },
-        ProcessSnapshot { pid: 731, name: "postgres".into(), cpu_percent: wave(4, 14.2, 18.0), memory_bytes: 612 * 1024 * 1024, status: "Run".into() },
-        ProcessSnapshot { pid: 1024, name: "rustc".into(), cpu_percent: wave(5, 42.0, 35.0), memory_bytes: 1420 * 1024 * 1024, status: "Run".into() },
-        ProcessSnapshot { pid: 1188, name: "redis-server".into(), cpu_percent: wave(6, 3.1, 4.0), memory_bytes: 256 * 1024 * 1024, status: "Sleep".into() },
-        ProcessSnapshot { pid: 1502, name: "node api".into(), cpu_percent: wave(7, 11.4, 9.5), memory_bytes: 384 * 1024 * 1024, status: "Run".into() },
-        ProcessSnapshot { pid: 2048, name: "cli-top (wasm)".into(), cpu_percent: wave(8, 1.2, 1.8), memory_bytes: 22 * 1024 * 1024, status: "Run".into() },
+        ProcessSnapshot {
+            pid: 1,
+            name: "init".into(),
+            cpu_percent: wave(1, 0.2, 0.6),
+            memory_bytes: 14 * 1024 * 1024,
+            status: "Sleep".into(),
+        },
+        ProcessSnapshot {
+            pid: 142,
+            name: "systemd-journal".into(),
+            cpu_percent: wave(2, 0.8, 1.5),
+            memory_bytes: 48 * 1024 * 1024,
+            status: "Sleep".into(),
+        },
+        ProcessSnapshot {
+            pid: 408,
+            name: "nginx: worker".into(),
+            cpu_percent: wave(3, 8.5, 12.0),
+            memory_bytes: 128 * 1024 * 1024,
+            status: "Run".into(),
+        },
+        ProcessSnapshot {
+            pid: 731,
+            name: "postgres".into(),
+            cpu_percent: wave(4, 14.2, 18.0),
+            memory_bytes: 612 * 1024 * 1024,
+            status: "Run".into(),
+        },
+        ProcessSnapshot {
+            pid: 1024,
+            name: "rustc".into(),
+            cpu_percent: wave(5, 42.0, 35.0),
+            memory_bytes: 1420 * 1024 * 1024,
+            status: "Run".into(),
+        },
+        ProcessSnapshot {
+            pid: 1188,
+            name: "redis-server".into(),
+            cpu_percent: wave(6, 3.1, 4.0),
+            memory_bytes: 256 * 1024 * 1024,
+            status: "Sleep".into(),
+        },
+        ProcessSnapshot {
+            pid: 1502,
+            name: "node api".into(),
+            cpu_percent: wave(7, 11.4, 9.5),
+            memory_bytes: 384 * 1024 * 1024,
+            status: "Run".into(),
+        },
+        ProcessSnapshot {
+            pid: 2048,
+            name: "cli-top (wasm)".into(),
+            cpu_percent: wave(8, 1.2, 1.8),
+            memory_bytes: 22 * 1024 * 1024,
+            status: "Run".into(),
+        },
     ];
 
     match sort_by {
