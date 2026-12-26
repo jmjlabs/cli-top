@@ -1,4 +1,8 @@
+#[cfg(not(target_arch = "wasm32"))]
 use sysinfo::{ProcessesToUpdate, System};
+
+#[cfg(feature = "wasm")]
+pub mod wasm;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SortBy {
@@ -25,6 +29,7 @@ pub struct SystemSnapshot {
     pub processes: Vec<ProcessSnapshot>,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 pub fn capture_snapshot(sys: &mut System, sort_by: SortBy, limit: usize) -> SystemSnapshot {
     sys.refresh_cpu_all();
     sys.refresh_memory();
