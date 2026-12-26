@@ -115,7 +115,7 @@ pub fn render_simulated_top(sort_key: &str, limit: usize, tick: u32) -> String {
 
     let table = render_table(&snap);
     format!(
-        "{\"cpu\":{:.1},\"used_mib\":{:.1},\"shown\":{},\"table\":\"{}\"}",
+        "{{\"cpu\":{:.1},\"used_mib\":{:.1},\"shown\":{},\"table\":\"{}\"}}",
         snap.global_cpu,
         snap.used_memory as f64 / (1024.0 * 1024.0),
         snap.processes.len(),
