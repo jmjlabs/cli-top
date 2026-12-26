@@ -96,8 +96,8 @@ pub fn render_simulated_top(sort_key: &str, limit: usize, tick: u32) -> String {
 
     match sort_by {
         SortBy::Cpu => procs.sort_by(|a, b| b.cpu_percent.total_cmp(&a.cpu_percent)),
-        SortBy::Memory => procs.sort_by(|a, b| b.memory_bytes.cmp(&a.memory_bytes)),
-        SortBy::Pid => procs.sort_by(|a, b| a.pid.cmp(&b.pid)),
+        SortBy::Memory => procs.sort_by_key(|a| std::cmp::Reverse(a.memory_bytes)),
+        SortBy::Pid => procs.sort_by_key(|a| a.pid),
     }
 
     let total_cpu: f32 = procs.iter().map(|p| p.cpu_percent).sum();
